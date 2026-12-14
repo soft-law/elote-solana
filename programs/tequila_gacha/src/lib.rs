@@ -299,7 +299,9 @@ pub mod tequila_gacha {
         Ok(())
     }
 
-    /// Draft or Closed only: while pulls are on sale, the validator that will draw them cannot change.
+    /// Refused while Open: the authority must close the machine first, so the change is never silent.
+    /// It does not bind a paid pull: `delegate_pull` reads this field when it runs, so a pull paid
+    /// before the close and not yet delegated goes to the new validator.
     pub fn set_er_validator(ctx: Context<Admin>, er_validator: Pubkey) -> Result<()> {
         require_keys_neq!(er_validator, Pubkey::default(), GachaError::InvalidValidator);
         require!(ctx.accounts.machine.status != MachineStatus::Open, GachaError::WrongMachineState);
