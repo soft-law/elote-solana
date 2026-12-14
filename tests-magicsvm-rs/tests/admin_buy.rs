@@ -256,6 +256,21 @@ fn buy_refuses_a_price_above_max_price() {
 }
 
 #[test]
+fn er_validator_is_fixed_while_the_machine_is_open() {
+    let mut env = draft_env(&[tier(1, "x")]);
+    let (a, m) = (env.admin.pubkey(), env.machine);
+    let before = env.machine().er_validator;
+    env.admin_send(open_ix(&a, &m)).unwrap();
+    let v = Keypair::new().pubkey();
+    assert_eq!(env.admin_send(set_er_validator_ix(&a, &m, &v)), Err(custom(0, E_WRONG_MACHINE_STATE)));
+    assert_eq!(env.machine().er_validator, before);
+    // Closed: no new pull can be bought, so the authority may point the machine at another validator.
+    env.admin_send(close_ix(&a, &m)).unwrap();
+    env.admin_send(set_er_validator_ix(&a, &m, &v)).unwrap();
+    assert_eq!(env.machine().er_validator, v.to_bytes());
+}
+
+#[test]
 fn er_validator_cannot_be_the_default_pubkey() {
     let mut env = draft_env(&[tier(1, "x")]);
     let (a, m) = (env.admin.pubkey(), env.machine);

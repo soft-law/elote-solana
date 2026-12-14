@@ -5,7 +5,7 @@
 //                              price 0.01 SOL and 1 USDC (PRICE_LAMPORTS / PRICE_USDC override)
 //   tiers                      writes assets/tiers.ts tiers and URIs (Draft only)
 //   prices <lamports> <usdc>   set_prices
-//   validator <pubkey>         set_er_validator
+//   validator <pubkey>         set_er_validator (refused while the machine is Open: close it first)
 // Env: AUTHORITY (key name in KEYS, default gacha-deployer), MACHINE_ID, SELLER, COLLECTION_NAME,
 //   COLLECTION_URI (default: the first tier's JSON), PRICE_LAMPORTS, PRICE_USDC,
 //   METADATA_BASE (optional: overrides the per-tier URIs with METADATA_BASE + tier-i.json)
