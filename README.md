@@ -75,7 +75,7 @@ The scripts append every devnet run (step, signature, CU, timing) to `runs/devne
 | Path | What it is |
 |---|---|
 | `programs/tequila_gacha/` | **The on-chain program** (Rust, Anchor 1.0.2). `lib.rs` holds the instructions and accounts, `logic.rs` the draw (odds snapshot, sha256 picks, reroll), and `core_cpi.rs` the hand-built Metaplex Core calls. |
-| `tests-magicsvm-rs/` | **The test suite** (71 tests): MagicSVM loads the real `.so` plus Metaplex Core and runs the ER lifecycle, VRF callbacks, session keys, packs and Magic Actions. |
+| `tests-magicsvm-rs/` | **The test suite** (72 tests): MagicSVM loads the real `.so` plus Metaplex Core and runs the ER lifecycle, VRF callbacks, session keys, packs and Magic Actions. |
 | `idl/` | The program's interface (Anchor IDL), generated from the program. |
 | `clients/js/` | The TypeScript client generated from the IDL by Codama (`clients/js/src/generated`). Never edited by hand. The web app copies it. |
 | `scripts/` | **What you run against devnet** (bun + @solana/kit): `admin.ts` creates and opens a machine, `play.ts` plays a pull (ER or base, SOL or USDC, packs, session key, Magic Action), `crank-claim.ts` claims fulfilled pulls, `codama.ts` regenerates the client. `lib.ts`, `session.ts` and `escrow.ts` are their shared helpers. |
@@ -93,7 +93,7 @@ session-keys 3.1.1, magicsvm 0.3.0, bun and @solana/kit 8.6 (Codama client).
 ```bash
 cargo build-sbf                                # target/deploy/tequila_gacha.so
 cargo +1.89.0 test -p tequila_gacha --lib      # draw logic unit tests (10)
-cd tests-magicsvm-rs && cargo +stable test     # MagicSVM suite (71): ER lifecycle, VRF callbacks, sessions, packs, actions
+cd tests-magicsvm-rs && cargo +stable test     # MagicSVM suite (72): ER lifecycle, VRF callbacks, sessions, packs, actions
 bun install && bun scripts/codama.ts           # regenerate clients/js/src/generated from idl/
 ```
 

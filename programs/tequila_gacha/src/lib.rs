@@ -299,8 +299,10 @@ pub mod tequila_gacha {
         Ok(())
     }
 
+    /// Draft or Closed only: while pulls are on sale, the validator that will draw them cannot change.
     pub fn set_er_validator(ctx: Context<Admin>, er_validator: Pubkey) -> Result<()> {
         require_keys_neq!(er_validator, Pubkey::default(), GachaError::InvalidValidator);
+        require!(ctx.accounts.machine.status != MachineStatus::Open, GachaError::WrongMachineState);
         ctx.accounts.machine.er_validator = er_validator;
         Ok(())
     }
