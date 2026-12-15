@@ -82,7 +82,7 @@ Rust 1.89, Solana CLI 4.1.2, Anchor 1.2.1, bun 1.3.
 
 ```sh
 # the gacha (the desk's tests load its binary)
-cd gacha && cargo build-sbf && (cd tests-magicsvm-rs && cargo +stable test) && cd ..
+cd gacha && cargo build-sbf --tools-version v1.54 && (cd tests-magicsvm-rs && cargo +stable test) && cd ..
 
 # the desk
 cd canje && bun install && bun test scripts && bun run tipos
@@ -91,7 +91,7 @@ TEQUILA_GACHA_DIR=$PWD/../gacha cargo test -p elote_canje --features devnet-grif
 cd ..
 
 # the pool
-cd pool && cargo test && cd ..
+cd pool && NO_DNA=1 anchor build --ignore-keys --arch v0 --tools-version v1.54 -- --features localnet && cargo test -p elote_pool && cd ..
 ```
 
 Devnet accepts only sBPF v3 for new deployments, so the desk and the gacha on devnet are the same sources built with `--arch v3`. Each folder's README has its own build, deployment and verification details.
