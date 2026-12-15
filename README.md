@@ -44,7 +44,7 @@ needs no permission: anyone, including a crank, can mint a fulfilled Pull, and t
 
 | | |
 |---|---|
-| Program | [`2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis`](https://explorer.solana.com/address/2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis?cluster=devnet). The deployed binary matches `target/deploy/tequila_gacha.so` byte for byte (434 560 B, sha256 `59d76aff…4ea6841c`) |
+| Program | [`2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis`](https://explorer.solana.com/address/2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis?cluster=devnet). The deployed binary (since 15 Dec 2026, slot 533243075) is this source built with `cargo build-sbf --arch v3 --tools-version v1.54`, because devnet no longer accepts new sBPF v0 programs: 371 464 B, sha256 `5d570e1f…71ae41bd` |
 | Machine #2 "Galeón d'Elote" | [`4fcwnpAciPin3R2KkKL3jJAaKmCNpaxb98LBYsVXexhK`](https://explorer.solana.com/address/4fcwnpAciPin3R2KkKL3jJAaKmCNpaxb98LBYsVXexhK?cluster=devnet): Blanco 40, Añejo 25, Mezcal 10, Moneda de plata 3; 0.01 SOL or 1 USDC per pull |
 | Core collection | [`8MLqk9dEudjcdSauwYP1pT4oEWw5hXkn9P43ZvDhPFrK`](https://explorer.solana.com/address/8MLqk9dEudjcdSauwYP1pT4oEWw5hXkn9P43ZvDhPFrK?cluster=devnet); its update authority is a program PDA |
 | ER validator | `MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57` (devnet-as), stored in `Machine.er_validator` |
