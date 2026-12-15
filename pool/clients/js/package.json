@@ -1,0 +1,56 @@
+{
+  "name": "@softlaw/elote-pool-client",
+  "version": "0.1.0",
+  "description": "TypeScript client for the elote_pool Solana program, generated with Codama on @solana/kit",
+  "keywords": [
+    "solana",
+    "anchor",
+    "codama",
+    "elote",
+    "credit",
+    "lending"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soft-law/elote-contracts.git",
+    "directory": "clients/js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@solana/kit": "^8.3.0"
+  },
+  "dependencies": {
+    "@solana/program-client-core": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsup": "^9",
+    "typescript": "^5.7.3"
+  }
+}

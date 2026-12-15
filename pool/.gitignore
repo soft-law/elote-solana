@@ -1,0 +1,15 @@
+target/
+node_modules/
+clients/js/node_modules/
+clients/js/dist/
+*.tgz
+.anchor/
+test-ledger/
+.demo-keys/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+*keypair*.json
+id.json

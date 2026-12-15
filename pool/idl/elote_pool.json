@@ -1,0 +1,7746 @@
+{
+  "address": "BGdJQxxJoHiLH2VS6HAGHe5kQuKKq9dwrPeX7DEEwYyM",
+  "metadata": {
+    "name": "elote_pool",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "accelerate_line",
+      "docs": [
+        "Fires a pending acceleration once its notice has run: the line moves to collection, as with",
+        "`mark_in_collection`, without missed installments. Council only."
+      ],
+      "discriminator": [
+        4,
+        33,
+        73,
+        107,
+        99,
+        35,
+        167,
+        29
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "accept_council",
+      "docs": [
+        "The proposed council signs and takes over, after the same multisig check as `init_pool`."
+      ],
+      "discriminator": [
+        63,
+        181,
+        129,
+        114,
+        49,
+        194,
+        209,
+        246
+      ],
+      "accounts": [
+        {
+          "name": "new_council",
+          "docs": [
+            "The proposed authority: vault 0 of `multisig`, signing through Squads."
+          ],
+          "signer": true
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "annotate_payment",
+      "docs": [
+        "The council (the holder) attaches a receipt to payment entry `entry_count` of pagaré",
+        "`draw_index`, as a `Recibo` entry over `receipt_hash`; the correction is the entry, no",
+        "field is rewritten (LGTOC 41)."
+      ],
+      "discriminator": [
+        142,
+        194,
+        249,
+        187,
+        62,
+        240,
+        31,
+        60
+      ],
+      "accounts": [
+        {
+          "name": "annotator",
+          "docs": [
+            "The holder: the council while the asset is in the pool."
+          ],
+          "signer": true
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          },
+          "relations": [
+            "pagare"
+          ]
+        },
+        {
+          "name": "pagare",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  103,
+                  97,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "line"
+              },
+              {
+                "kind": "arg",
+                "path": "draw_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "draw_index",
+          "type": "u16"
+        },
+        {
+          "name": "entry_count",
+          "type": "u32"
+        },
+        {
+          "name": "receipt_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "annul_pagare",
+      "docs": [
+        "The council annuls an outstanding pagaré issued in error: a `Terminacion` entry over the",
+        "annulment document's hash; nothing burns and no state moves (decision 38)."
+      ],
+      "discriminator": [
+        59,
+        180,
+        220,
+        161,
+        205,
+        199,
+        42,
+        216
+      ],
+      "accounts": [
+        {
+          "name": "holder",
+          "docs": [
+            "The council, the holder."
+          ],
+          "signer": true
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          },
+          "relations": [
+            "pagare"
+          ]
+        },
+        {
+          "name": "pagare",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  103,
+                  97,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "line"
+              },
+              {
+                "kind": "arg",
+                "path": "draw_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "draw_index",
+          "type": "u16"
+        },
+        {
+          "name": "document_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "approve_line",
+      "docs": [
+        "The council approves a requested line, naming its expediente root and terms hash, within 15",
+        "days of the request and within the line cap at a FIX at most five days old; a curator cannot",
+        "be the borrower."
+      ],
+      "discriminator": [
+        59,
+        82,
+        243,
+        179,
+        167,
+        11,
+        49,
+        109
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "docs": [
+            "Read for the NAV the concentration cap is measured against."
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "expediente_root",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "terms_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "burn_pagare",
+      "docs": [
+        "The delivered título's owner burns the asset, optionally: a `Terminacion` entry over",
+        "`document_hash` (zero for none), then `BurnV1` with the owner as authority. The record stays."
+      ],
+      "discriminator": [
+        133,
+        111,
+        91,
+        157,
+        141,
+        129,
+        9,
+        214
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "docs": [
+            "The delivered título's owner; the Core program refuses anyone else. Receives the asset's",
+            "rent."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          },
+          "relations": [
+            "pagare"
+          ]
+        },
+        {
+          "name": "pagare",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  103,
+                  97,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "line"
+              },
+              {
+                "kind": "arg",
+                "path": "draw_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "asset",
+          "writable": true
+        },
+        {
+          "name": "collection",
+          "writable": true
+        },
+        {
+          "name": "mpl_core_program",
+          "address": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "draw_index",
+          "type": "u16"
+        },
+        {
+          "name": "document_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancel_line",
+      "docs": [
+        "Cancels an `Approved` line nobody drew. Council only; refused once anything was drawn."
+      ],
+      "discriminator": [
+        190,
+        237,
+        154,
+        226,
+        138,
+        55,
+        5,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "condone",
+      "docs": [
+        "The quita: condones the late interest a line has accrued, `interest` of its ordinary",
+        "interest and `principal` of its principal, against the hash of the written record",
+        "(decisions 50 and 51). Council only. Never paused."
+      ],
+      "discriminator": [
+        241,
+        110,
+        125,
+        113,
+        31,
+        111,
+        224,
+        70
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "share_mint",
+          "docs": [
+            "Read for the share supply (`NavUpdated` and the invariant check)."
+          ]
+        },
+        {
+          "name": "vault",
+          "docs": [
+            "Read for the NAV."
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "interest",
+          "type": "u64"
+        },
+        {
+          "name": "principal",
+          "type": "u64"
+        },
+        {
+          "name": "document_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "court_annotation",
+      "docs": [
+        "Records a court's act on pagaré `draw_index`: `kind` is `KIND_ANOTACION_JUDICIAL` (embargo,",
+        "suspension) or `KIND_CONSTANCIA_JUDICIAL`, over the court document's hash. A record only: no",
+        "court act gates the delivery or any other instruction (decision 38-g). The council signs;",
+        "refused once the título was delivered; moves nothing else."
+      ],
+      "discriminator": [
+        218,
+        162,
+        99,
+        238,
+        34,
+        206,
+        17,
+        50
+      ],
+      "accounts": [
+        {
+          "name": "holder",
+          "docs": [
+            "The pagaré's holder: the council while the asset is in the pool."
+          ],
+          "signer": true
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          },
+          "relations": [
+            "pagare"
+          ]
+        },
+        {
+          "name": "pagare",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  103,
+                  97,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "line"
+              },
+              {
+                "kind": "arg",
+                "path": "draw_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "draw_index",
+          "type": "u16"
+        },
+        {
+          "name": "kind",
+          "type": "u8"
+        },
+        {
+          "name": "document_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "deliver_pagare",
+      "docs": [
+        "Delivers paid pagaré `draw_index` to the line's borrower — or to the aval who settled it",
+        "(LGTOC 115) — thawing the asset, renouncing the freeze forever and transferring it. Anyone",
+        "may call it, in the settling repayment's transaction or later; refused before the payment,",
+        "twice, or while the line owes anything (decision 49). Never paused (decision 38; no court",
+        "act gates it, 38-g)."
+      ],
+      "discriminator": [
+        92,
+        79,
+        129,
+        211,
+        221,
+        172,
+        179,
+        148
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "docs": [
+            "Anyone: the delivery is the debtor's right, not a decision. Pays what the CPIs may need."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          },
+          "relations": [
+            "pagare"
+          ]
+        },
+        {
+          "name": "pagare",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  103,
+                  97,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "line"
+              },
+              {
+                "kind": "arg",
+                "path": "draw_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "asset",
+          "writable": true
+        },
+        {
+          "name": "collection",
+          "writable": true
+        },
+        {
+          "name": "recipient",
+          "docs": [
+            "The título's new owner: the line's borrower, or its sponsor when the aval made the",
+            "settling payment. Does not sign."
+          ]
+        },
+        {
+          "name": "mpl_core_program",
+          "address": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "draw_index",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "deposit",
+      "docs": [
+        "The depositor pays `assets` for shares at the current NAV, at least `min_shares_out`; the",
+        "first deposit must meet the minimum and locks `DEAD_SHARES`. Refused while paused."
+      ],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "depositor",
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "asset_mint",
+          "docs": [
+            "Read for its decimals (`transfer_checked`)."
+          ]
+        },
+        {
+          "name": "share_mint",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "dead_shares",
+          "writable": true
+        },
+        {
+          "name": "depositor_asset_account",
+          "writable": true
+        },
+        {
+          "name": "depositor_share_account",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "docs": [
+            "The asset's token program."
+          ]
+        },
+        {
+          "name": "share_token_program",
+          "docs": [
+            "The share mint's token program."
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "assets",
+          "type": "u64"
+        },
+        {
+          "name": "min_shares_out",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "draw",
+      "docs": [
+        "Pays a tranche of `amount_mxn` centavos to the borrower as USDC at the FIX in force, which the",
+        "borrower signs as `fix_rate` and `fix_date`, and mints the pagaré (its hash derived on chain",
+        "from the approved template and terms) as a frozen Core asset owned by the pool, with its",
+        "`Pagare` record, which keeps the hash, the signature and the day of the message with the",
+        "pagaré's text the borrower signed off chain (decision 55; the issuance entry binds the hash),",
+        "and `sealed_hash`, the sealed copy's hash, as given (decision 57). The borrower and the rent",
+        "payer sign, and one of the pool's cotejo keys when it names any (decision 56,",
+        "`CotejoRequired`); refused while paused, once the draw",
+        "window has closed, on a changed or stale FIX, or above what the line, the line cap (the line's",
+        "USDC drawn within `max_line_bps` of the NAV now), the vault or the pool cap allows."
+      ],
+      "discriminator": [
+        61,
+        40,
+        62,
+        184,
+        31,
+        176,
+        24,
+        130
+      ],
+      "accounts": [
+        {
+          "name": "borrower",
+          "docs": [
+            "Signs: the signature covers the pagaré hash the program derives and the FIX."
+          ],
+          "signer": true,
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "cotejo",
+          "docs": [
+            "One of `pool.cotejo_keys`, signing, when the pool names any (decision 56); ignored when it",
+            "names none. Read only. Unchecked so a missing signature or a key outside the set is the",
+            "handler's `CotejoRequired`, and an account passed to a pool without keys is ignored."
+          ],
+          "optional": true
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "asset_mint",
+          "docs": [
+            "Read for its decimals (`transfer_checked`)."
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "borrower_asset_account",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Pays the rent of the pagaré asset and its sidecar. Any signer."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "asset",
+          "docs": [
+            "The pagaré's Core asset, created here by the Core program. The client passes the bump so the",
+            "constraint does not search for it."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  103,
+                  97,
+                  114,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "line"
+              },
+              {
+                "kind": "account",
+                "path": "line.draws",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pagare",
+          "docs": [
+            "The pagaré's record, created by the handler (Anchor's `init` would search for the bump)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  103,
+                  97,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "line"
+              },
+              {
+                "kind": "account",
+                "path": "line.draws",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "collection",
+          "docs": [
+            "The series' collection the pool controls (validated at `init_pool`)."
+          ],
+          "writable": true
+        },
+        {
+          "name": "mpl_core_program",
+          "address": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount_mxn",
+          "type": "u64"
+        },
+        {
+          "name": "fix_rate",
+          "type": "u64"
+        },
+        {
+          "name": "fix_date",
+          "type": "u32"
+        },
+        {
+          "name": "asset_bump",
+          "type": "u8"
+        },
+        {
+          "name": "pagare_bump",
+          "type": "u8"
+        },
+        {
+          "name": "cert_fingerprint",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "signature_method",
+          "type": "u8"
+        },
+        {
+          "name": "signed_pagare_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "pagare_signature",
+          "type": {
+            "array": [
+              "u8",
+              64
+            ]
+          }
+        },
+        {
+          "name": "signed_on",
+          "type": "u32"
+        },
+        {
+          "name": "sealed_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "endorse_pagare",
+      "docs": [
+        "Endorses outstanding pagaré `draw_index` en procuración to `to`: appends the entry; the",
+        "pool stays the owner and no power over the asset is lent (decision 38). The council (the",
+        "holder) signs; `kind` must be `KIND_PROCURACION`; refused with `to` the zero key, the pool,",
+        "the council, a curator, the pool's creator, the FIX feeder, or the line's borrower, rent",
+        "payer or sponsor, or a procuración in force."
+      ],
+      "discriminator": [
+        108,
+        224,
+        119,
+        211,
+        130,
+        180,
+        151,
+        180
+      ],
+      "accounts": [
+        {
+          "name": "holder",
+          "docs": [
+            "The pagaré's holder: the council while the asset is in the pool."
+          ],
+          "signer": true
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          },
+          "relations": [
+            "pagare"
+          ]
+        },
+        {
+          "name": "pagare",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  103,
+                  97,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "line"
+              },
+              {
+                "kind": "arg",
+                "path": "draw_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "draw_index",
+          "type": "u16"
+        },
+        {
+          "name": "kind",
+          "type": "u8"
+        },
+        {
+          "name": "to",
+          "type": "pubkey"
+        },
+        {
+          "name": "endoso_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "init_pool",
+      "docs": [
+        "Creates the pool, its vault and its dead-shares account around `asset_mint`, the creator's",
+        "share mint and the series collection. The creator signs and pays; the council is vault 0 of",
+        "`multisig`, an autonomous Squads v4 multisig of at most ten members with a majority",
+        "threshold, and does not sign. Sets the line cap (`1..=10_000` bps of the NAV), the collection",
+        "period, the outstanding cap, the acceleration notice and the provision (100%). There is no grace",
+        "period on late payment: late interest runs from the first day past a due date."
+      ],
+      "discriminator": [
+        116,
+        233,
+        199,
+        204,
+        115,
+        159,
+        171,
+        36
+      ],
+      "accounts": [
+        {
+          "name": "creator",
+          "docs": [
+            "Pays for the pool and seeds its address; no other power."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "asset_mint",
+          "docs": [
+            "Classic SPL Token or Token-2022; `token_program` must be the mint's own program."
+          ]
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "creator"
+              },
+              {
+                "kind": "account",
+                "path": "asset_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "share_mint",
+          "docs": [
+            "The share mint, created by the creator beforehand and validated here: mint authority = this",
+            "pool's PDA, supply 0, the asset's decimals, and no extension that takes or hides value.",
+            "`DefaultAccountState = Frozen` makes the shares permissioned."
+          ]
+        },
+        {
+          "name": "vault",
+          "docs": [
+            "A PDA token account, so nobody can pre-create it and block the pool."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "dead_shares",
+          "docs": [
+            "Holds the dead shares of the first deposit; nothing ever moves them. On a permissioned",
+            "share mint it is born frozen and must be thawed by the mint's freeze authority before the",
+            "first deposit (in this transaction or a later one)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  97,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "collection",
+          "docs": [
+            "The series' Metaplex Core collection, created by the creator beforehand with the pool PDA as",
+            "update authority."
+          ]
+        },
+        {
+          "name": "multisig",
+          "docs": [
+            "The Squads v4 multisig whose vault 0 becomes the council; it does not sign here."
+          ]
+        },
+        {
+          "name": "token_program",
+          "docs": [
+            "The token program of `asset_mint` (classic SPL Token or Token-2022)."
+          ]
+        },
+        {
+          "name": "share_token_program",
+          "docs": [
+            "The token program of `share_mint` (Token-2022 in production, under Token ACL)."
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "InitPoolParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "mark_in_collection",
+      "docs": [
+        "Moves a scheduled line to collection once `max_missed` installments are missed (past the due",
+        "date of the last of them), accelerating the balance. Anyone may call it, also while paused."
+      ],
+      "discriminator": [
+        188,
+        166,
+        200,
+        229,
+        218,
+        155,
+        109,
+        156
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "pause",
+      "docs": [
+        "Pauses deposits, redemptions, requests, approvals and draws. Council only (decision 39);",
+        "repayments and everything else go on."
+      ],
+      "discriminator": [
+        211,
+        22,
+        221,
+        251,
+        74,
+        121,
+        193,
+        47
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "post_fix",
+      "docs": [
+        "Publishes Banxico's FIX: `fix_rate` is MXN per USD times 10^4, `fix_date` the date it was",
+        "determined (`yyyymmdd`), within the pool's FIX bounds. The feeder moves forward within 5% a",
+        "day since the FIX in force, counting one to three days, once per Mexico City day; the",
+        "council publishes the rest, dated at most five days back."
+      ],
+      "discriminator": [
+        55,
+        246,
+        72,
+        71,
+        2,
+        3,
+        140,
+        249
+      ],
+      "accounts": [
+        {
+          "name": "poster",
+          "docs": [
+            "The feeder or the council."
+          ],
+          "signer": true
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "fx_reference",
+          "docs": [
+            "RedStone's MXNe price account, the market reference the feeder's FIX is checked against."
+          ],
+          "address": "8QuwResPgdQdja4gdTbvNxeUznc58XX8baUM3cCwfVW2"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "fix_rate",
+          "type": "u64"
+        },
+        {
+          "name": "fix_date",
+          "type": "u32"
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "propose_acceleration",
+      "docs": [
+        "Proposes to collect a drawn line early: draws are suspended at once and `accelerate_line`",
+        "may fire after the pool's notice. Council only."
+      ],
+      "discriminator": [
+        71,
+        20,
+        56,
+        6,
+        38,
+        169,
+        182,
+        255
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "propose_council",
+      "docs": [
+        "Names the next council: `kind` 0 (a Squads vault), the only kind taken. Council only, after",
+        "the multisig check; the zero key withdraws the proposal."
+      ],
+      "discriminator": [
+        214,
+        92,
+        134,
+        7,
+        211,
+        167,
+        158,
+        38
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "new_council",
+          "type": "pubkey"
+        },
+        {
+          "name": "kind",
+          "type": "u8"
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "redeem",
+      "docs": [
+        "The holder burns `shares` for assets at the current NAV, at least `min_assets_out`, up to",
+        "the vault's balance. Refused while paused."
+      ],
+      "discriminator": [
+        184,
+        12,
+        86,
+        149,
+        70,
+        196,
+        97,
+        225
+      ],
+      "accounts": [
+        {
+          "name": "holder",
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "asset_mint",
+          "docs": [
+            "Read for its decimals (`transfer_checked`)."
+          ]
+        },
+        {
+          "name": "share_mint",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "holder_share_account",
+          "writable": true
+        },
+        {
+          "name": "holder_asset_account",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "docs": [
+            "The asset's token program."
+          ]
+        },
+        {
+          "name": "share_token_program",
+          "docs": [
+            "The share mint's token program."
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "shares",
+          "type": "u64"
+        },
+        {
+          "name": "min_assets_out",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "reject_line",
+      "docs": [
+        "The council rejects a requested line; the rent returns to the payer."
+      ],
+      "discriminator": [
+        64,
+        42,
+        46,
+        30,
+        143,
+        243,
+        36,
+        118
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "renounce_availability",
+      "docs": [
+        "The borrower gives up what is left to draw of an `Active` line, for good, so it can close",
+        "early (decision 45). Borrower only. Never paused."
+      ],
+      "discriminator": [
+        255,
+        194,
+        197,
+        209,
+        130,
+        238,
+        38,
+        3
+      ],
+      "accounts": [
+        {
+          "name": "borrower",
+          "signer": true,
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "repay",
+      "docs": [
+        "Anyone pays up to `max_usdc` on an `Active`, `InCollection` or `WrittenOff` line (a recovery,",
+        "decision 51), credited in MXN at the FIX in",
+        "force (`fix_rate`, `fix_date`, whatever its age): late interest (which the credit must cover),",
+        "then the ordinary interest accrued to the payment and unpaid, then principal (decision 48),",
+        "never more than is due; the USDC taken is rounded up. The remaining",
+        "accounts are exactly the pagaré records `[pagares_paid ..= last_touched]`, oldest first, at",
+        "most `MAX_SIDECARS_PER_REPAY` of them; each one covered is marked paid with the payer's provisional `receipt_hash`. The line",
+        "becomes `Repaid` only when it owes nothing and can draw nothing more; while it can draw, a",
+        "payment when nothing is payable is refused. Never paused."
+      ],
+      "discriminator": [
+        234,
+        103,
+        67,
+        82,
+        208,
+        234,
+        219,
+        166
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "docs": [
+            "Anyone may repay: the borrower, a sponsor paying the interest, or a third party."
+          ],
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "asset_mint",
+          "docs": [
+            "Read for its decimals (`transfer_checked`)."
+          ]
+        },
+        {
+          "name": "share_mint",
+          "docs": [
+            "Read for the share supply (`NavUpdated` and the invariant check)."
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "payer_asset_account",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "max_usdc",
+          "type": "u64"
+        },
+        {
+          "name": "fix_rate",
+          "type": "u64"
+        },
+        {
+          "name": "fix_date",
+          "type": "u32"
+        },
+        {
+          "name": "receipt_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "request_line",
+      "docs": [
+        "The borrower requests line `line_id` (the pool's next) on terms `terms`, in centavos of MXN;",
+        "a separate payer funds the account and the named sponsor co-signs. Stored as `Requested` with",
+        "the terms hash; refused while paused. Moves no money."
+      ],
+      "discriminator": [
+        6,
+        137,
+        100,
+        239,
+        45,
+        184,
+        242,
+        40
+      ],
+      "accounts": [
+        {
+          "name": "borrower",
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Funds the request and receives the rent back on withdraw or reject; never the borrower's",
+            "concern."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "sponsor",
+          "docs": [
+            "The sponsor named in the terms; required (and signing) when one is named."
+          ],
+          "signer": true,
+          "optional": true
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "arg",
+                "path": "line_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "line_id",
+          "type": "u64"
+        },
+        {
+          "name": "terms",
+          "type": {
+            "defined": {
+              "name": "LineTerms"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "resume",
+      "docs": [
+        "Ends a pause. Council only."
+      ],
+      "discriminator": [
+        1,
+        166,
+        51,
+        170,
+        127,
+        32,
+        141,
+        206
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "resume_draws",
+      "docs": [
+        "Reopens the draw window of a suspended line to its original end. Council only; refused while",
+        "an acceleration is pending."
+      ],
+      "discriminator": [
+        240,
+        75,
+        84,
+        197,
+        23,
+        134,
+        80,
+        48
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "revoke_procuracion",
+      "docs": [
+        "Revokes the procuración in force on pagaré `draw_index`: appends the revocation entry over",
+        "the signed revocation's hash. The holder (the council) signs."
+      ],
+      "discriminator": [
+        139,
+        183,
+        251,
+        198,
+        206,
+        163,
+        91,
+        183
+      ],
+      "accounts": [
+        {
+          "name": "holder",
+          "docs": [
+            "The pagaré's holder: the council while the asset is in the pool. The owner alone revokes."
+          ],
+          "signer": true
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          },
+          "relations": [
+            "pagare"
+          ]
+        },
+        {
+          "name": "pagare",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  103,
+                  97,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "line"
+              },
+              {
+                "kind": "arg",
+                "path": "draw_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "draw_index",
+          "type": "u16"
+        },
+        {
+          "name": "entry_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "set_acceleration_notice",
+      "docs": [
+        "Sets the acceleration notice, at least seven days. Council only."
+      ],
+      "discriminator": [
+        239,
+        65,
+        26,
+        170,
+        44,
+        208,
+        171,
+        147
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "acceleration_notice_seconds",
+          "type": "u32"
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "set_collection_period",
+      "docs": [
+        "Sets the seconds a line in collection waits, from its mark, before it can be written off.",
+        "Council only; refused below the 30-day floor."
+      ],
+      "discriminator": [
+        223,
+        72,
+        27,
+        167,
+        225,
+        143,
+        231,
+        15
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "collection_period_seconds",
+          "type": "u32"
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "set_cotejo_keys",
+      "docs": [
+        "Replaces the cotejo keys (decision 56): while any is set, a draw needs one of them as",
+        "co-signer. Council only, also while paused; the zero key is an empty slot."
+      ],
+      "discriminator": [
+        13,
+        233,
+        127,
+        29,
+        58,
+        20,
+        184,
+        0
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "keys",
+          "type": {
+            "array": [
+              "pubkey",
+              3
+            ]
+          }
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "set_fix_bounds",
+      "docs": [
+        "Sets the lowest and highest FIX `post_fix` accepts (zero and zero for none). Council only."
+      ],
+      "discriminator": [
+        181,
+        80,
+        176,
+        65,
+        233,
+        29,
+        33,
+        12
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "min_fix_rate",
+          "type": "u64"
+        },
+        {
+          "name": "max_fix_rate",
+          "type": "u64"
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "set_fx_feeder",
+      "docs": [
+        "Names the key that publishes the FIX (the zero key for none). Council only."
+      ],
+      "discriminator": [
+        223,
+        206,
+        6,
+        217,
+        13,
+        173,
+        118,
+        211
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "fx_feeder",
+          "type": "pubkey"
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "set_max_line_bps",
+      "docs": [
+        "Sets the line cap, `1..=10_000` bps of the NAV, measured at every approval and draw. Council",
+        "only."
+      ],
+      "discriminator": [
+        75,
+        144,
+        27,
+        131,
+        38,
+        238,
+        134,
+        233
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "max_line_bps",
+          "type": "u16"
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "set_outstanding_cap",
+      "docs": [
+        "Sets the pool-wide cap on the USDC cost lent out. Council only."
+      ],
+      "discriminator": [
+        129,
+        215,
+        3,
+        63,
+        69,
+        85,
+        37,
+        235
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "max_outstanding_principal",
+          "type": "u64"
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "set_provision_bps",
+      "docs": [
+        "Sets the provision the NAV takes on the lines in collection, `0..=10_000` bps of their",
+        "outstanding cost (decision 40). Council only."
+      ],
+      "discriminator": [
+        212,
+        41,
+        39,
+        107,
+        225,
+        255,
+        111,
+        94
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "provision_bps",
+          "type": "u16"
+        },
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "suspend_draws",
+      "docs": [
+        "Closes the draw window of an `Approved` or `Active` line now, forfeiting the undrawn",
+        "remainder. Council only. Repayment is untouched."
+      ],
+      "discriminator": [
+        126,
+        141,
+        160,
+        9,
+        245,
+        206,
+        250,
+        213
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "withdraw_acceleration",
+      "docs": [
+        "Withdraws a pending acceleration; draws stay suspended. Council only."
+      ],
+      "discriminator": [
+        186,
+        149,
+        55,
+        15,
+        0,
+        93,
+        173,
+        207
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "withdraw_request",
+      "docs": [
+        "The borrower withdraws a requested line, expired or not; the rent returns to the payer."
+      ],
+      "discriminator": [
+        5,
+        77,
+        120,
+        32,
+        2,
+        143,
+        214,
+        16
+      ],
+      "accounts": [
+        {
+          "name": "borrower",
+          "signer": true,
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "write_off",
+      "docs": [
+        "Books a line's unpaid principal as a loss. Council only; an `Active` line after `term_end`, an",
+        "`InCollection` line after its collection period from the mark and after its oldest missed",
+        "due date or its term. The debt stays owed: the line still takes payments and the quita",
+        "(decision 51). Never paused."
+      ],
+      "discriminator": [
+        42,
+        219,
+        118,
+        129,
+        76,
+        117,
+        45,
+        177
+      ],
+      "accounts": [
+        {
+          "name": "council",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "multisig"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.creator",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.asset_mint",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "line"
+          ]
+        },
+        {
+          "name": "line",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  110,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "line.line_id",
+                "account": "CreditLine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "share_mint",
+          "docs": [
+            "Read for the share supply (`NavUpdated` and the invariant check)."
+          ]
+        },
+        {
+          "name": "vault",
+          "docs": [
+            "Read for the NAV in the event."
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "valid_until",
+          "type": "i64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "CreditLine",
+      "discriminator": [
+        220,
+        226,
+        205,
+        24,
+        220,
+        151,
+        129,
+        104
+      ]
+    },
+    {
+      "name": "Pagare",
+      "discriminator": [
+        140,
+        142,
+        27,
+        239,
+        147,
+        131,
+        73,
+        247
+      ]
+    },
+    {
+      "name": "Pool",
+      "discriminator": [
+        241,
+        154,
+        109,
+        4,
+        17,
+        177,
+        109,
+        188
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AccelerationNoticeSet",
+      "discriminator": [
+        125,
+        172,
+        92,
+        92,
+        176,
+        121,
+        4,
+        211
+      ]
+    },
+    {
+      "name": "AccelerationProposed",
+      "discriminator": [
+        182,
+        65,
+        132,
+        178,
+        17,
+        129,
+        23,
+        220
+      ]
+    },
+    {
+      "name": "AccelerationWithdrawn",
+      "discriminator": [
+        167,
+        117,
+        100,
+        178,
+        77,
+        197,
+        70,
+        62
+      ]
+    },
+    {
+      "name": "AvailabilityRenounced",
+      "discriminator": [
+        77,
+        144,
+        135,
+        14,
+        97,
+        85,
+        128,
+        226
+      ]
+    },
+    {
+      "name": "CollectionPeriodSet",
+      "discriminator": [
+        132,
+        133,
+        226,
+        56,
+        1,
+        168,
+        42,
+        132
+      ]
+    },
+    {
+      "name": "CotejoKeysSet",
+      "discriminator": [
+        210,
+        159,
+        88,
+        101,
+        83,
+        148,
+        21,
+        106
+      ]
+    },
+    {
+      "name": "CouncilAccepted",
+      "discriminator": [
+        143,
+        175,
+        147,
+        96,
+        54,
+        238,
+        101,
+        139
+      ]
+    },
+    {
+      "name": "CouncilProposed",
+      "discriminator": [
+        39,
+        245,
+        43,
+        165,
+        247,
+        38,
+        221,
+        104
+      ]
+    },
+    {
+      "name": "Deposited",
+      "discriminator": [
+        111,
+        141,
+        26,
+        45,
+        161,
+        35,
+        100,
+        57
+      ]
+    },
+    {
+      "name": "FixBoundsSet",
+      "discriminator": [
+        55,
+        67,
+        9,
+        225,
+        7,
+        99,
+        182,
+        245
+      ]
+    },
+    {
+      "name": "FixPosted",
+      "discriminator": [
+        88,
+        37,
+        97,
+        26,
+        191,
+        169,
+        63,
+        231
+      ]
+    },
+    {
+      "name": "FxFeederSet",
+      "discriminator": [
+        22,
+        125,
+        71,
+        131,
+        96,
+        174,
+        47,
+        73
+      ]
+    },
+    {
+      "name": "FxRealized",
+      "discriminator": [
+        83,
+        198,
+        176,
+        80,
+        125,
+        102,
+        85,
+        97
+      ]
+    },
+    {
+      "name": "LateInterestCollected",
+      "discriminator": [
+        222,
+        62,
+        200,
+        36,
+        83,
+        150,
+        231,
+        151
+      ]
+    },
+    {
+      "name": "LineAccelerated",
+      "discriminator": [
+        34,
+        30,
+        247,
+        45,
+        192,
+        137,
+        69,
+        100
+      ]
+    },
+    {
+      "name": "LineApproved",
+      "discriminator": [
+        93,
+        76,
+        97,
+        115,
+        202,
+        48,
+        39,
+        243
+      ]
+    },
+    {
+      "name": "LineCancelled",
+      "discriminator": [
+        172,
+        209,
+        243,
+        138,
+        148,
+        91,
+        12,
+        90
+      ]
+    },
+    {
+      "name": "LineCondoned",
+      "discriminator": [
+        54,
+        52,
+        124,
+        234,
+        43,
+        79,
+        200,
+        146
+      ]
+    },
+    {
+      "name": "LineDrawn",
+      "discriminator": [
+        100,
+        242,
+        180,
+        4,
+        119,
+        91,
+        185,
+        148
+      ]
+    },
+    {
+      "name": "LineDrawsResumed",
+      "discriminator": [
+        45,
+        170,
+        154,
+        58,
+        109,
+        195,
+        106,
+        96
+      ]
+    },
+    {
+      "name": "LineDrawsSuspended",
+      "discriminator": [
+        38,
+        114,
+        193,
+        152,
+        165,
+        133,
+        216,
+        204
+      ]
+    },
+    {
+      "name": "LineInCollection",
+      "discriminator": [
+        223,
+        69,
+        211,
+        21,
+        48,
+        207,
+        3,
+        75
+      ]
+    },
+    {
+      "name": "LineRejected",
+      "discriminator": [
+        34,
+        61,
+        26,
+        124,
+        60,
+        121,
+        154,
+        84
+      ]
+    },
+    {
+      "name": "LineRepaid",
+      "discriminator": [
+        127,
+        110,
+        23,
+        12,
+        105,
+        66,
+        127,
+        175
+      ]
+    },
+    {
+      "name": "LineRequested",
+      "discriminator": [
+        160,
+        73,
+        85,
+        69,
+        91,
+        169,
+        111,
+        54
+      ]
+    },
+    {
+      "name": "LineWrittenOff",
+      "discriminator": [
+        78,
+        147,
+        223,
+        35,
+        76,
+        99,
+        164,
+        168
+      ]
+    },
+    {
+      "name": "LossRecovered",
+      "discriminator": [
+        148,
+        191,
+        148,
+        237,
+        157,
+        155,
+        159,
+        130
+      ]
+    },
+    {
+      "name": "MaxLineBpsSet",
+      "discriminator": [
+        211,
+        90,
+        80,
+        88,
+        180,
+        188,
+        114,
+        86
+      ]
+    },
+    {
+      "name": "NavUpdated",
+      "discriminator": [
+        182,
+        153,
+        142,
+        26,
+        205,
+        24,
+        110,
+        154
+      ]
+    },
+    {
+      "name": "OutstandingCapSet",
+      "discriminator": [
+        247,
+        19,
+        239,
+        47,
+        59,
+        107,
+        152,
+        165
+      ]
+    },
+    {
+      "name": "PagareAnnulled",
+      "discriminator": [
+        23,
+        58,
+        135,
+        100,
+        75,
+        106,
+        146,
+        102
+      ]
+    },
+    {
+      "name": "PagareBurned",
+      "discriminator": [
+        0,
+        31,
+        190,
+        89,
+        221,
+        29,
+        44,
+        247
+      ]
+    },
+    {
+      "name": "PagareDelivered",
+      "discriminator": [
+        214,
+        178,
+        95,
+        27,
+        126,
+        2,
+        202,
+        76
+      ]
+    },
+    {
+      "name": "PagareEntry",
+      "discriminator": [
+        230,
+        171,
+        88,
+        109,
+        205,
+        129,
+        75,
+        162
+      ]
+    },
+    {
+      "name": "PagareIssued",
+      "discriminator": [
+        114,
+        100,
+        21,
+        201,
+        68,
+        46,
+        186,
+        138
+      ]
+    },
+    {
+      "name": "PagarePayment",
+      "discriminator": [
+        43,
+        167,
+        85,
+        90,
+        99,
+        142,
+        175,
+        203
+      ]
+    },
+    {
+      "name": "PagareReceiptAnnotated",
+      "discriminator": [
+        133,
+        229,
+        77,
+        194,
+        229,
+        211,
+        68,
+        91
+      ]
+    },
+    {
+      "name": "PoolInitialized",
+      "discriminator": [
+        100,
+        118,
+        173,
+        87,
+        12,
+        198,
+        254,
+        229
+      ]
+    },
+    {
+      "name": "PoolPaused",
+      "discriminator": [
+        228,
+        218,
+        62,
+        53,
+        29,
+        211,
+        159,
+        236
+      ]
+    },
+    {
+      "name": "PoolResumed",
+      "discriminator": [
+        51,
+        133,
+        198,
+        21,
+        248,
+        217,
+        110,
+        149
+      ]
+    },
+    {
+      "name": "ProvisionSet",
+      "discriminator": [
+        3,
+        57,
+        143,
+        62,
+        202,
+        98,
+        71,
+        182
+      ]
+    },
+    {
+      "name": "Redeemed",
+      "discriminator": [
+        14,
+        29,
+        183,
+        71,
+        31,
+        165,
+        107,
+        38
+      ]
+    },
+    {
+      "name": "RequestWithdrawn",
+      "discriminator": [
+        62,
+        227,
+        173,
+        197,
+        18,
+        139,
+        38,
+        98
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "This signer may not do this"
+    },
+    {
+      "code": 6001,
+      "name": "SponsorRequired",
+      "msg": "The sponsor named on this line must sign"
+    },
+    {
+      "code": 6002,
+      "name": "NotHolder",
+      "msg": "The pagaré's holder must sign"
+    },
+    {
+      "code": 6003,
+      "name": "Paused",
+      "msg": "The pool is paused"
+    },
+    {
+      "code": 6004,
+      "name": "CouncilInvalid",
+      "msg": "The council is not the vault of an autonomous Squads v4 multisig with a majority threshold"
+    },
+    {
+      "code": 6005,
+      "name": "CouncilTooLarge",
+      "msg": "The council multisig has more members than the program checks"
+    },
+    {
+      "code": 6006,
+      "name": "CouncilKindInvalid",
+      "msg": "This council kind is not accepted"
+    },
+    {
+      "code": 6007,
+      "name": "NoPendingCouncil",
+      "msg": "No council rotation is pending, or this signer is not the one proposed"
+    },
+    {
+      "code": 6008,
+      "name": "ProposalExpired",
+      "msg": "The council's decision is past its valid_until"
+    },
+    {
+      "code": 6009,
+      "name": "WrongAccount",
+      "msg": "Wrong mint or token account"
+    },
+    {
+      "code": 6010,
+      "name": "AssetMintNotAllowed",
+      "msg": "The asset mint carries a Token-2022 extension the pool does not accept"
+    },
+    {
+      "code": 6011,
+      "name": "ShareMintNotAllowed",
+      "msg": "The share mint is not one this pool can own and price: wrong authority, supply, decimals or extensions"
+    },
+    {
+      "code": 6012,
+      "name": "AssetNotListed",
+      "msg": "The asset mint is not on this cluster's allow-list"
+    },
+    {
+      "code": 6013,
+      "name": "AssetIsShareMint",
+      "msg": "The asset mint and the share mint are the same"
+    },
+    {
+      "code": 6014,
+      "name": "CollectionNotAllowed",
+      "msg": "The collection is not a bare Metaplex Core collection whose update authority is the pool"
+    },
+    {
+      "code": 6015,
+      "name": "PagareAccountsMismatch",
+      "msg": "The pagaré records passed are not the ones this payment touches, oldest first"
+    },
+    {
+      "code": 6016,
+      "name": "BorrowerIsCouncil",
+      "msg": "The council cannot be the borrower"
+    },
+    {
+      "code": 6017,
+      "name": "BorrowerIsCurator",
+      "msg": "A member of the council cannot be the borrower"
+    },
+    {
+      "code": 6018,
+      "name": "EndorseeInvalid",
+      "msg": "The endorsee is missing, or is the pool, the council, a curator, the creator, the FIX feeder, or the line's borrower, payer or sponsor"
+    },
+    {
+      "code": 6019,
+      "name": "WrongAmount",
+      "msg": "Amount is zero or exceeds what is due"
+    },
+    {
+      "code": 6020,
+      "name": "Overflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6021,
+      "name": "InvariantBroken",
+      "msg": "A pool invariant does not hold after this instruction; the transaction is refused"
+    },
+    {
+      "code": 6022,
+      "name": "InsufficientLiquidity",
+      "msg": "Not enough liquidity in the vault"
+    },
+    {
+      "code": 6023,
+      "name": "ZeroShares",
+      "msg": "The deposit would mint zero shares"
+    },
+    {
+      "code": 6024,
+      "name": "FirstDepositTooSmall",
+      "msg": "First deposit below the minimum"
+    },
+    {
+      "code": 6025,
+      "name": "SlippageExceeded",
+      "msg": "The result is below the minimum the caller accepts"
+    },
+    {
+      "code": 6026,
+      "name": "LineTooLarge",
+      "msg": "The line exceeds max_line_bps of the NAV: its principal at the approval, or its USDC drawn at a draw"
+    },
+    {
+      "code": 6027,
+      "name": "OutstandingCapExceeded",
+      "msg": "The draw would take the pool's outstanding principal above its cap"
+    },
+    {
+      "code": 6028,
+      "name": "CollectionPeriodTooShort",
+      "msg": "The collection period is shorter than the minimum"
+    },
+    {
+      "code": 6029,
+      "name": "AccelerationNoticeTooShort",
+      "msg": "The acceleration notice is below the seven-day floor"
+    },
+    {
+      "code": 6030,
+      "name": "CancelGraceTooShort",
+      "msg": "Retired: the cancel grace is gone with the cancellation route (decision 38)"
+    },
+    {
+      "code": 6031,
+      "name": "LineStatus",
+      "msg": "The line is not in the required status"
+    },
+    {
+      "code": 6032,
+      "name": "AgreementHashRequired",
+      "msg": "The signed agreement's hash is required"
+    },
+    {
+      "code": 6033,
+      "name": "ExpedienteRootRequired",
+      "msg": "The expediente root is required"
+    },
+    {
+      "code": 6034,
+      "name": "PagareTemplateHashRequired",
+      "msg": "The pagaré template's hash is required"
+    },
+    {
+      "code": 6035,
+      "name": "ExpedienteMismatch",
+      "msg": "The expediente root or the terms hash is not the one the borrower requested"
+    },
+    {
+      "code": 6036,
+      "name": "RequestExpired",
+      "msg": "The request is older than the council's review window"
+    },
+    {
+      "code": 6037,
+      "name": "SponsorRoleInvalid",
+      "msg": "sponsor_role is unknown"
+    },
+    {
+      "code": 6038,
+      "name": "TermEnded",
+      "msg": "The term has ended, or would end before the opening"
+    },
+    {
+      "code": 6039,
+      "name": "InvalidSchedule",
+      "msg": "The installment schedule is not valid"
+    },
+    {
+      "code": 6040,
+      "name": "MaxMissedTooLow",
+      "msg": "max_missed is below the floor: at least one missed installment must come before the collection trigger"
+    },
+    {
+      "code": 6041,
+      "name": "ScheduleEndsAfterTerm",
+      "msg": "The last installment would fall due after the term"
+    },
+    {
+      "code": 6042,
+      "name": "NotScheduled",
+      "msg": "The line has no installment schedule"
+    },
+    {
+      "code": 6043,
+      "name": "AvailabilityEnded",
+      "msg": "The draw window of this line has closed"
+    },
+    {
+      "code": 6044,
+      "name": "TooManyDraws",
+      "msg": "The line has reached its maximum number of draws"
+    },
+    {
+      "code": 6045,
+      "name": "DrawsNotSuspended",
+      "msg": "The line's draws are not suspended"
+    },
+    {
+      "code": 6046,
+      "name": "WindowClosed",
+      "msg": "The line's draw window has already closed"
+    },
+    {
+      "code": 6047,
+      "name": "AccelerationState",
+      "msg": "No acceleration is pending on this line, or one already is"
+    },
+    {
+      "code": 6048,
+      "name": "AccelerationNotDue",
+      "msg": "The acceleration notice has not run"
+    },
+    {
+      "code": 6049,
+      "name": "LateInterestUnpaid",
+      "msg": "The repayment must cover the late interest due"
+    },
+    {
+      "code": 6050,
+      "name": "NotEnoughMissed",
+      "msg": "Fewer installments missed than the line allows before collection"
+    },
+    {
+      "code": 6051,
+      "name": "TermNotEnded",
+      "msg": "The term has not ended"
+    },
+    {
+      "code": 6052,
+      "name": "WriteOffTooEarly",
+      "msg": "A line in collection is written off only after its collection period, and after its oldest missed due date or its term"
+    },
+    {
+      "code": 6053,
+      "name": "FixDateInvalid",
+      "msg": "The FIX date is not a valid date, is in the future, or is older than the published one"
+    },
+    {
+      "code": 6054,
+      "name": "FixJump",
+      "msg": "The FIX moves more than the feeder may publish; the council must"
+    },
+    {
+      "code": 6055,
+      "name": "FixMismatch",
+      "msg": "The FIX signed is not the one published now"
+    },
+    {
+      "code": 6056,
+      "name": "FixStale",
+      "msg": "No FIX is published, or it is too old for a draw or an approval"
+    },
+    {
+      "code": 6057,
+      "name": "DocumentHashRequired",
+      "msg": "The signed document's hash is required"
+    },
+    {
+      "code": 6058,
+      "name": "SignatureMethodInvalid",
+      "msg": "signature_method is unknown, or lacks its certificate fingerprint"
+    },
+    {
+      "code": 6059,
+      "name": "PagareNotCovered",
+      "msg": "No repayment has marked this pagaré paid"
+    },
+    {
+      "code": 6060,
+      "name": "PagareAlreadyPaid",
+      "msg": "This pagaré is already paid"
+    },
+    {
+      "code": 6061,
+      "name": "CancelGraceNotElapsed",
+      "msg": "Retired: the cancellation route is gone (decision 38)"
+    },
+    {
+      "code": 6062,
+      "name": "EndosoKindInvalid",
+      "msg": "This kind of endoso is not one the program records"
+    },
+    {
+      "code": 6063,
+      "name": "ProcuracionState",
+      "msg": "The pagaré has no procuración in force, or already has one"
+    },
+    {
+      "code": 6064,
+      "name": "AnnotationKindInvalid",
+      "msg": "This kind is not a court annotation"
+    },
+    {
+      "code": 6065,
+      "name": "EntryNotFound",
+      "msg": "The referenced registry entry does not exist"
+    },
+    {
+      "code": 6066,
+      "name": "TooManySidecars",
+      "msg": "A repayment takes at most MAX_SIDECARS_PER_REPAY pagaré records; split the payment"
+    },
+    {
+      "code": 6067,
+      "name": "CancelGraceTooLong",
+      "msg": "Retired: the cancel grace ceiling is gone with the cancellation route (decision 38)"
+    },
+    {
+      "code": 6068,
+      "name": "ProposalTooFar",
+      "msg": "The council's decision is dated more than fifteen days ahead"
+    },
+    {
+      "code": 6069,
+      "name": "FixOutOfBounds",
+      "msg": "The FIX is outside the pool's bounds"
+    },
+    {
+      "code": 6070,
+      "name": "FxReferenceInvalid",
+      "msg": "The FX reference account is not RedStone's MXNe price"
+    },
+    {
+      "code": 6071,
+      "name": "FxReferenceStale",
+      "msg": "The FX reference is too old for the feeder to publish against"
+    },
+    {
+      "code": 6072,
+      "name": "FixOffReference",
+      "msg": "The FIX is too far from the FX reference for the feeder; the council must publish it"
+    },
+    {
+      "code": 6073,
+      "name": "FixAlreadyPostedToday",
+      "msg": "A FIX was already published today in Mexico City; the feeder publishes once a day"
+    },
+    {
+      "code": 6074,
+      "name": "PagareAlreadyDelivered",
+      "msg": "This pagaré was already delivered"
+    },
+    {
+      "code": 6075,
+      "name": "DeliveryHeld",
+      "msg": "Retired: no court act gates the delivery (decision 38-g)"
+    },
+    {
+      "code": 6076,
+      "name": "PoolImpaired",
+      "msg": "Retired: deposits price at the unprovisioned NAV instead of waiting (decision 40b)"
+    },
+    {
+      "code": 6077,
+      "name": "BalanceOutstanding",
+      "msg": "The line still owes principal or interest; no título leaves until it owes nothing"
+    },
+    {
+      "code": 6078,
+      "name": "AssetDecimalsInvalid",
+      "msg": "The asset mint must have 6 decimals, the scale the FIX conversion counts in"
+    },
+    {
+      "code": 6079,
+      "name": "PagareSignatureMissing",
+      "msg": "The draw carries no hash or no signature of the pagaré message the borrower signed"
+    },
+    {
+      "code": 6080,
+      "name": "SignedDayMismatch",
+      "msg": "The pagaré was not signed today in Mexico City"
+    },
+    {
+      "code": 6081,
+      "name": "SignedDayInvalid",
+      "msg": "The pagaré's signing date is not a valid date"
+    },
+    {
+      "code": 6082,
+      "name": "CotejoRequired",
+      "msg": "The pool names cotejo keys: one of them must co-sign the draw"
+    },
+    {
+      "code": 6083,
+      "name": "CotejoKeyInvalid",
+      "msg": "A cotejo key is repeated, or is the pool, the council or the program"
+    }
+  ],
+  "types": [
+    {
+      "name": "AccelerationNoticeSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "acceleration_notice_seconds",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AccelerationProposed",
+      "docs": [
+        "The council proposed to collect the line early; draws are suspended at once, and",
+        "`accelerate_line` may fire from `due_at`. The notice is addressed to the borrower."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "due_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AccelerationWithdrawn",
+      "docs": [
+        "The proposal is withdrawn; draws stay suspended until `resume_draws`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AvailabilityRenounced",
+      "docs": [
+        "The borrower gave up the rest of the commitment (`renounce_availability`, decision 45):",
+        "`available_forfeited` is the undrawn remainder, and the window never reopens."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "borrower",
+            "type": "pubkey"
+          },
+          {
+            "name": "available_forfeited",
+            "type": "u64"
+          },
+          {
+            "name": "renounced_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CollectionPeriodSet",
+      "docs": [
+        "The pool's collection period after `set_collection_period`: seconds from the mark before a",
+        "line in collection can be written off."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "collection_period_seconds",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CondonationEntry",
+      "docs": [
+        "One `Condonacion` entry a `condone` wrote (decision 51): the pagaré, the entry's position in its",
+        "chain, the principal condoned on it and its unpaid principal after; the preimages of",
+        "`registry::condonation_hash` with the event's `document_hash`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "draw_index",
+            "type": "u16"
+          },
+          {
+            "name": "entry_count",
+            "type": "u32"
+          },
+          {
+            "name": "principal_condoned",
+            "type": "u64"
+          },
+          {
+            "name": "principal_balance",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CotejoKeysSet",
+      "docs": [
+        "The cotejo keys after `set_cotejo_keys` (decision 56); all zero: draws need no co-signer."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "keys",
+            "type": {
+              "array": [
+                "pubkey",
+                3
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CouncilAccepted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "old",
+            "type": "pubkey"
+          },
+          {
+            "name": "new",
+            "type": "pubkey"
+          },
+          {
+            "name": "kind",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CouncilProposed",
+      "docs": [
+        "`council` must sign `accept_council` before it becomes the pool's council."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "council",
+            "type": "pubkey"
+          },
+          {
+            "name": "kind",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreditLine",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "borrower",
+            "type": "pubkey"
+          },
+          {
+            "name": "sponsor",
+            "docs": [
+              "Co-signed `request_line`; the zero key when the line has no sponsor, so every field keeps",
+              "one offset."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "sponsor_role",
+            "docs": [
+              "`SPONSOR_PROMOTER` or `SPONSOR_GUARANTOR`; meaningful only when `sponsor` is not the zero",
+              "key."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "agreement_hash",
+            "docs": [
+              "Hash of the signed credit agreement."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "expediente_root",
+            "docs": [
+              "Salted merkle root of the credit file in the agreements engine. A commitment: no document,",
+              "name or folio is derivable from it."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "LineStatus"
+              }
+            }
+          },
+          {
+            "name": "principal",
+            "docs": [
+              "The approved commitment; `available = principal - drawn`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "rate_bps",
+            "docs": [
+              "Annual ordinary interest rate, in basis points, on the principal outstanding, per second",
+              "(ACTUAL/365) until the last due date or the acceleration (decision 48)."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "term_end",
+            "docs": [
+              "The maturity of a bullet line."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "availability_end",
+            "docs": [
+              "Draws are accepted while `now < availability_end`: 00:00:00 Mexico City of the day of",
+              "`first_due_at` on a scheduled line (decision 59), `term_end` on a bullet line;",
+              "`suspend_draws` brings it to now."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "drawn",
+            "docs": [
+              "Principal transferred to the borrower so far; `drawn <= principal`, never decreases."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "draws",
+            "docs": [
+              "Tranches drawn; at most `MAX_DRAWS`."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "principal_seconds",
+            "docs": [
+              "`∫ (drawn - principal_repaid) dt` up to `accrued_at`, in centavo-seconds: advanced by",
+              "`accrue` before every change of the outstanding principal and at the acceleration",
+              "(decision 48). The ordinary interest accrued is read from it, rounded down once."
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "accrued_at",
+            "docs": [
+              "The instant `principal_seconds` runs to; never past `accrual_end`."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "principal_repaid",
+            "docs": [
+              "Principal settled: repaid, or condoned by the council (decision 51), so it meets",
+              "installments and stops accruing interest either way."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "interest_repaid",
+            "docs": [
+              "Ordinary interest settled: repaid, or condoned by the council (decision 50)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pagares_paid",
+            "docs": [
+              "The index of the oldest pagaré no repayment has marked paid. `repay` requires the records",
+              "`[pagares_paid ..= last_touched]` and moves it."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "first_due_at",
+            "docs": [
+              "The first due date; installment `k` is due at `first_due_at + (k - 1) * interval_seconds`.",
+              "Zero on a bullet line."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "interval_seconds",
+            "type": "i64"
+          },
+          {
+            "name": "installments",
+            "docs": [
+              "Installments of the schedule, `1..=MAX_INSTALLMENTS`; zero on a bullet line."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "late_bps",
+            "docs": [
+              "Annual late interest rate on the overdue principal, in basis points."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_missed",
+            "docs": [
+              "Missed installments that allow `mark_in_collection`."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "late_collected",
+            "type": "u64"
+          },
+          {
+            "name": "late_paid_until",
+            "docs": [
+              "Late interest is settled up to this instant; zero until a repayment collects some."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "drawn_at",
+            "docs": [
+              "Time of the first draw; informational (the calendar is `first_due_at`)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "closed_at",
+            "type": "i64"
+          },
+          {
+            "name": "accelerated_at",
+            "docs": [
+              "When `mark_in_collection` accelerated the balance; zero before. From then on every",
+              "installment is due, and `write_off` waits `Pool::collection_period_seconds` from it."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "currency",
+            "docs": [
+              "ISO 4217 code of every amount of the line: `CURRENCY_MXN`."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "requested_at",
+            "type": "i64"
+          },
+          {
+            "name": "approved_at",
+            "type": "i64"
+          },
+          {
+            "name": "terms_hash",
+            "docs": [
+              "`sha256` of the stored terms in the fixed encoding; the council's approval names it."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "pagare_template_hash",
+            "docs": [
+              "Hash of the approved pagaré text every draw's pagaré hash is derived from."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "payer",
+            "docs": [
+              "Funded the request; receives the rent back on withdraw, reject or expiry."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "availability_end_saved",
+            "docs": [
+              "The `availability_end` before `suspend_draws` or `propose_acceleration` moved it, which",
+              "`resume_draws` restores; zero when draws are not suspended. Suspended ⇔ non-zero."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "acceleration_due_at",
+            "docs": [
+              "When `accelerate_line` may fire, set by `propose_acceleration`; zero when none is pending.",
+              "`withdraw_acceleration` and `mark_in_collection` clear it, `accelerate_line` keeps it: with",
+              "`accelerated_at` it tells the route, the council's (non-zero) or the objective one (zero)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "usdc_drawn",
+            "docs": [
+              "USDC delivered over the draws: the pool's cost of the line."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "usdc_cost_repaid",
+            "docs": [
+              "The cost of the principal settled (repaid or condoned), at each pagaré's own FIX;",
+              "`usdc_drawn - usdc_cost_repaid` is the cost still outstanding."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "reserved",
+            "docs": [
+              "Zero; for fields added after mainnet."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Deposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "depositor",
+            "type": "pubkey"
+          },
+          {
+            "name": "assets",
+            "type": "u64"
+          },
+          {
+            "name": "shares",
+            "type": "u64"
+          },
+          {
+            "name": "nav_after",
+            "type": "u64"
+          },
+          {
+            "name": "supply_after",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FixBoundsSet",
+      "docs": [
+        "The FIX bounds after `set_fix_bounds`: `post_fix` accepts `min_fix_rate ..= max_fix_rate`, or",
+        "any FIX when both are zero."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "min_fix_rate",
+            "type": "u64"
+          },
+          {
+            "name": "max_fix_rate",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FixPosted",
+      "docs": [
+        "A FIX publication: Banxico's rate for `fix_date` as published by `by` (the feeder or the",
+        "council) at `slot`. Each one can be checked against the DOF."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "fix_rate",
+            "type": "u64"
+          },
+          {
+            "name": "fix_date",
+            "type": "u32"
+          },
+          {
+            "name": "previous_rate",
+            "type": "u64"
+          },
+          {
+            "name": "by",
+            "type": "pubkey"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "posted_at",
+            "type": "i64"
+          },
+          {
+            "name": "reference_rate",
+            "docs": [
+              "The market reference at the publication, MXN per USD times `fx::FIX_SCALE`, and its",
+              "timestamp; zero and zero when it was missing (localnet, devnet) or, for the council,",
+              "unreadable."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "reference_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FxFeederSet",
+      "docs": [
+        "The zero key means no feeder: only the council publishes."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "fx_feeder",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FxRealized",
+      "docs": [
+        "The FX result of one repayment's principal, in USDC base units: `cost` is the pool's cost of the",
+        "principal repaid (at each pagaré's FIX), `received` the USDC that paid it (its centavos at the",
+        "FIX of the payment, rounded up), `delta = received - cost`. Emitted by `repay` before",
+        "`LineRepaid`, with the same `receipt_hash`, whenever principal is applied; the deltas add up to",
+        "`Pool.fx_realized`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "receipt_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "cost",
+            "type": "u64"
+          },
+          {
+            "name": "received",
+            "type": "u64"
+          },
+          {
+            "name": "delta",
+            "type": "i64"
+          },
+          {
+            "name": "nav_after",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitPoolParams",
+      "docs": [
+        "The `init_pool` parameters."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "max_line_bps",
+            "docs": [
+              "`1..=BPS`; fixed for the pool's life."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "collection_period_seconds",
+            "docs": [
+              "At least `MIN_COLLECTION_PERIOD_SECONDS`."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "max_outstanding_principal",
+            "docs": [
+              "At least 1."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "acceleration_notice_seconds",
+            "docs": [
+              "At least `MIN_ACCELERATION_NOTICE_SECONDS`."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "min_fix_rate",
+            "docs": [
+              "The lowest and highest FIX `post_fix` accepts (`fx::bounds_valid`); zero and zero for none."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_fix_rate",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LateInterestCollected",
+      "docs": [
+        "Late interest collected by a repayment of a scheduled line; it stays in the pool and raises",
+        "the NAV like interest. Emitted before the `LineRepaid` of the same repayment."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineAccelerated",
+      "docs": [
+        "The council accelerated the line after the notice: the same effect as `LineInCollection`,",
+        "without missed installments."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "remaining",
+            "type": "u64"
+          },
+          {
+            "name": "impaired_principal",
+            "docs": [
+              "The pool's whole impairment after this acceleration (decision 40)."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineApproved",
+      "docs": [
+        "The council approved exactly this expediente and these terms."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "expediente_root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "terms_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "availability_end",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineCondoned",
+      "docs": [
+        "The council's quita (`condone`, decisions 50 and 51), against the written record",
+        "`document_hash`: the late interest accrued to `condoned_at`, `interest` of the ordinary interest",
+        "and `principal` of the principal, in centavos of MXN. `cost` is the USDC cost of that principal",
+        "at each pagaré's own FIX, and `loss_recognized` what it added to `Pool.written_off` now: `cost`,",
+        "or zero on a line already written off. `remaining` is what the line owes afterwards, principal",
+        "and ordinary interest accrued and unpaid; `entries`, one per pagaré whose principal it reached."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "document_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "late_interest",
+            "type": "u64"
+          },
+          {
+            "name": "interest",
+            "type": "u64"
+          },
+          {
+            "name": "principal",
+            "type": "u64"
+          },
+          {
+            "name": "cost",
+            "type": "u64"
+          },
+          {
+            "name": "loss_recognized",
+            "type": "u64"
+          },
+          {
+            "name": "remaining",
+            "type": "u64"
+          },
+          {
+            "name": "nav_after",
+            "type": "u64"
+          },
+          {
+            "name": "condoned_at",
+            "type": "i64"
+          },
+          {
+            "name": "entries",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "CondonationEntry"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineDrawn",
+      "docs": [
+        "One tranche of `amount_mxn` centavos delivered as `usdc_delivered` at the FIX (`fix_rate`,",
+        "`fix_date`), and the line after it; `outstanding_after` is the pool's cost in USDC."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "draw_index",
+            "type": "u16"
+          },
+          {
+            "name": "amount_mxn",
+            "type": "u64"
+          },
+          {
+            "name": "fix_rate",
+            "type": "u64"
+          },
+          {
+            "name": "fix_date",
+            "type": "u32"
+          },
+          {
+            "name": "usdc_delivered",
+            "type": "u64"
+          },
+          {
+            "name": "drawn",
+            "type": "u64"
+          },
+          {
+            "name": "available",
+            "type": "u64"
+          },
+          {
+            "name": "availability_end",
+            "type": "i64"
+          },
+          {
+            "name": "outstanding_after",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineDrawsResumed",
+      "docs": [
+        "Draws resumed with the window they had before the suspension."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "availability_end",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineDrawsSuspended",
+      "docs": [
+        "`available_forfeited` is the undrawn remainder."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "available_forfeited",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineInCollection",
+      "docs": [
+        "A scheduled line moved to collection and its balance accelerated. `remaining` is the principal",
+        "left and the ordinary interest accrued to the mark and unpaid, without late interest; ordinary",
+        "interest stops at the mark (decision 48)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "missed",
+            "type": "u16"
+          },
+          {
+            "name": "remaining",
+            "type": "u64"
+          },
+          {
+            "name": "impaired_principal",
+            "docs": [
+              "The pool's whole impairment after this mark (decision 40)."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineRejected",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineRepaid",
+      "docs": [
+        "A repayment: `principal_part` and `interest_part` in centavos of MXN, `usdc_received` the USDC",
+        "taken at `fix_rate`, `remaining` the MXN still due. Emitted after `FxRealized`, with the same",
+        "`receipt_hash`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "payer",
+            "type": "pubkey"
+          },
+          {
+            "name": "receipt_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "usdc_received",
+            "type": "u64"
+          },
+          {
+            "name": "fix_rate",
+            "type": "u64"
+          },
+          {
+            "name": "principal_part",
+            "type": "u64"
+          },
+          {
+            "name": "interest_part",
+            "type": "u64"
+          },
+          {
+            "name": "remaining",
+            "type": "u64"
+          },
+          {
+            "name": "nav_after",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineRequested",
+      "docs": [
+        "Every term `request_line` stored, with the hash of their fixed encoding. On a bullet line the",
+        "schedule fields other than `late_bps` are zero; `payer` funded the request and gets its rent back."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "borrower",
+            "type": "pubkey"
+          },
+          {
+            "name": "payer",
+            "type": "pubkey"
+          },
+          {
+            "name": "sponsor",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "sponsor_role",
+            "type": "u8"
+          },
+          {
+            "name": "agreement_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "expediente_root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "pagare_template_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "terms_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "currency",
+            "type": "u16"
+          },
+          {
+            "name": "principal",
+            "type": "u64"
+          },
+          {
+            "name": "rate_bps",
+            "type": "u16"
+          },
+          {
+            "name": "term_end",
+            "type": "i64"
+          },
+          {
+            "name": "first_due_at",
+            "type": "i64"
+          },
+          {
+            "name": "interval_seconds",
+            "type": "i64"
+          },
+          {
+            "name": "installments",
+            "type": "u16"
+          },
+          {
+            "name": "late_bps",
+            "type": "u16"
+          },
+          {
+            "name": "max_missed",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Requested"
+          },
+          {
+            "name": "Approved"
+          },
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Repaid"
+          },
+          {
+            "name": "WrittenOff"
+          },
+          {
+            "name": "InCollection"
+          },
+          {
+            "name": "Cancelled"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineTerms",
+      "docs": [
+        "The terms of a line as `request_line` receives them."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "principal",
+            "docs": [
+              "In centavos of `CURRENCY_MXN`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "rate_bps",
+            "type": "u16"
+          },
+          {
+            "name": "late_bps",
+            "docs": [
+              "Annual late interest on the overdue principal, in basis points, scheduled or bullet."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "term_end",
+            "type": "i64"
+          },
+          {
+            "name": "agreement_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "sponsor",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "sponsor_role",
+            "type": "u8"
+          },
+          {
+            "name": "schedule",
+            "type": {
+              "option": {
+                "defined": {
+                  "name": "ScheduleParams"
+                }
+              }
+            }
+          },
+          {
+            "name": "expediente_root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "pagare_template_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "LineWrittenOff",
+      "docs": [
+        "The principal left in MXN (`loss`) and its cost in USDC (`loss_usdc`), which leaves the NAV."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "loss",
+            "type": "u64"
+          },
+          {
+            "name": "loss_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "nav_after",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LossRecovered",
+      "docs": [
+        "A payment on a written-off line (decision 51), emitted before its `LineRepaid`: `late_part` and",
+        "`interest_part` are income like any payment's; `principal_part` recovers principal whose cost,",
+        "`cost_recovered` at each pagaré's own FIX, the write-off already took out of the NAV, so it",
+        "comes off `Pool.written_off` (now `written_off_after`) and the USDC that paid it,",
+        "`received`, is new NAV. The difference is the `FxRealized` delta, as on any repayment."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "receipt_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "late_part",
+            "type": "u64"
+          },
+          {
+            "name": "interest_part",
+            "type": "u64"
+          },
+          {
+            "name": "principal_part",
+            "type": "u64"
+          },
+          {
+            "name": "cost_recovered",
+            "type": "u64"
+          },
+          {
+            "name": "received",
+            "type": "u64"
+          },
+          {
+            "name": "written_off_after",
+            "type": "u64"
+          },
+          {
+            "name": "nav_after",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MaxLineBpsSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_line_bps",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NavUpdated",
+      "docs": [
+        "The NAV and the share supply after every instruction that moves either (`deposit`, `redeem`,",
+        "`repay`, `write_off`), read back after the CPIs: `price per share = total_assets / share_supply`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "total_assets",
+            "type": "u64"
+          },
+          {
+            "name": "share_supply",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OutstandingCapSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_outstanding_principal",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pagare",
+      "docs": [
+        "The program's record of one pagaré, beside the Core asset `draw` mints. It holds no folio and",
+        "nothing personal, and is never closed: after the payment, the delivery and even the owner's",
+        "`burn_pagare` it stays as the PAGADO mark and the registry."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "line",
+            "type": "pubkey"
+          },
+          {
+            "name": "draw_index",
+            "docs": [
+              "Which tranche of the line, 0-based."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "asset",
+            "docs": [
+              "The Core asset at `[PAGARE_ASSET, line, draw_index]`."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pagare_hash",
+            "docs": [
+              "Derived on chain by `draw`: `sha256(pagare_template_hash || terms_hash || line ||",
+              "draw_index || amount_mxn || drawn_at)` (`instructions::lines::pagare_hash`)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "amount_mxn",
+            "docs": [
+              "The tranche this pagaré documents, in centavos of MXN: the sum the pagaré promises."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "issued_at",
+            "type": "i64"
+          },
+          {
+            "name": "due_at",
+            "docs": [
+              "The line's last due date at issuance."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "drawn_through",
+            "docs": [
+              "The line's `drawn` after this tranche. Pagarés are covered oldest first, so pagaré k is",
+              "paid once the line's `principal_repaid` reaches it."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "cert_fingerprint",
+            "docs": [
+              "`sha256(salt || fingerprint)` of the PSC or e.firma certificate that signed the pagaré text,",
+              "with the salt kept in the expediente: a bare fingerprint can be looked up to the signer's",
+              "RFC. Zero only when `signature_method` is `SIGNATURE_WALLET`."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "signature_method",
+            "docs": [
+              "`SIGNATURE_*`."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "status",
+            "docs": [
+              "`PAGARE_OUTSTANDING` or `PAGARE_PAID` (paid, or condoned: `PAGARE_FLAG_CONDONED`); never reverts."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "paid_at",
+            "docs": [
+              "When the repayment or the quita that covered it landed; zero while outstanding."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "receipt_hash",
+            "docs": [
+              "The receipt hash of that repayment, the payer's and provisional: the holder's correction",
+              "arrives as a `Recibo` entry (`annotate_payment`) and no field is rewritten (LGTOC 41). For a",
+              "título the quita extinguished, the hash of the council's written record."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "procurador",
+            "docs": [
+              "The procurador of the endoso en procuración in force; the zero key when none. Cleared by",
+              "`revoke_procuracion` and by the extinction."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "flags",
+            "docs": [
+              "`PAGARE_FLAG_*` bits."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "log_root",
+            "docs": [
+              "The registry: `sha256(log_root || entry_hash)` over every entry, the issuance entry first."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "entry_count",
+            "docs": [
+              "Entries in the chain; the issuance entry is 1."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "last_kind",
+            "docs": [
+              "`KIND_*` of the last entry."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "fix_rate",
+            "docs": [
+              "The FIX the borrower signed for this draw (`Pool::fix_rate` then) and its date."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "fix_date",
+            "type": "u32"
+          },
+          {
+            "name": "usdc_delivered",
+            "docs": [
+              "USDC base units delivered: `fx::usdc_for_mxn(amount_mxn, fix_rate)`. The pool's cost of the",
+              "tranche."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "delivery_hash",
+            "docs": [
+              "`sha256(pagare_hash || fix_rate || fix_date || usdc_delivered)`: the delivery the borrower",
+              "instructed, kept apart from the pagaré, which promises MXN only."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "signed_pagare_hash",
+            "docs": [
+              "SHA-256 of the message with the full pagaré text the borrower signed off chain (decision 55)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "pagare_signature",
+            "docs": [
+              "The borrower's ed25519 signature over that message, stored unverified: the program never sees the text."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "signed_on",
+            "docs": [
+              "The day the borrower signed, `yyyymmdd` in Mexico City: the day of the draw."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "cotejo",
+            "docs": [
+              "The cotejo key that co-signed the draw (decision 56); the zero key when none was required."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "sealed_hash",
+            "docs": [
+              "SHA-256 of the encrypted content of the sealed copy the parties keep, recipients excluded;",
+              "zero when there is none (decision 57)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "reserved",
+            "docs": [
+              "Zero; for fields added after mainnet."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                28
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PagareAnnulled",
+      "docs": [
+        "The council annulled an outstanding título issued in error: a `Terminacion` entry over the",
+        "annulment document's hash. Nothing is burnt and no state moves — the record is the annotation",
+        "(decision 38: a título issued in error is annotated, never destroyed)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "draw_index",
+            "type": "u16"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "document_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PagareBurned",
+      "docs": [
+        "The delivered título's owner burnt the asset through `burn_pagare`, after a `Terminacion`",
+        "entry over `document_hash` (zero for none: the burn is the owner's unilateral act). The record",
+        "stays."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "draw_index",
+            "type": "u16"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "document_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PagareDelivered",
+      "docs": [
+        "The paid título left the pool: `deliver_pagare` thawed the asset, renounced the freeze and",
+        "transferred it to `recipient` — the suscriptor, or the aval who settled it (decision 38) — once",
+        "the line owed nothing (decision 49).",
+        "`payer` is whoever sent the instruction; anyone may."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "draw_index",
+            "type": "u16"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "payer",
+            "type": "pubkey"
+          },
+          {
+            "name": "receipt_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "entry_count",
+            "type": "u32"
+          },
+          {
+            "name": "delivered_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PagareEntry",
+      "docs": [
+        "One entry of a pagaré's registry: the full content the sidecar's hash chain commits to.",
+        "`stated_at` is the date the entry states and `recorded_at` the slot's time; every instruction",
+        "writes both as the slot's time."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "draw_index",
+            "type": "u16"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "kind",
+            "type": "u8"
+          },
+          {
+            "name": "from",
+            "type": "pubkey"
+          },
+          {
+            "name": "to",
+            "type": "pubkey"
+          },
+          {
+            "name": "entry_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "entry_count",
+            "type": "u32"
+          },
+          {
+            "name": "recorded_at",
+            "type": "i64"
+          },
+          {
+            "name": "stated_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PagareIssued",
+      "docs": [
+        "Emitted by `draw` after `LineDrawn`: the pagaré issued as the Metaplex Core asset `asset`,",
+        "owned by `holder` (the pool PDA) and frozen. `due_at` is the line's last due date at issuance."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "draw_index",
+            "type": "u16"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "pagare_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "amount_mxn",
+            "type": "u64"
+          },
+          {
+            "name": "delivery_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "due_at",
+            "type": "i64"
+          },
+          {
+            "name": "holder",
+            "type": "pubkey"
+          },
+          {
+            "name": "signed_pagare_hash",
+            "docs": [
+              "Decision 55: the hash of the message the borrower signed and its day."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "signed_on",
+            "type": "u32"
+          },
+          {
+            "name": "cotejo",
+            "docs": [
+              "Decision 56: the cotejo key that co-signed, the zero key when none was required."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "sealed_hash",
+            "docs": [
+              "Decision 57: the sealed copy's hash, zero when there is none."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PagarePayment",
+      "docs": [
+        "The payment entries of one `repay`: the payer's receipt hash (zero means \"receipt",
+        "to follow\"), the payment's split and one `PaymentEntry` per sidecar touched, oldest first.",
+        "Emitted after the `PagareEntry` of each entry."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "payer",
+            "type": "pubkey"
+          },
+          {
+            "name": "receipt_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "late_part",
+            "type": "u64"
+          },
+          {
+            "name": "interest_part",
+            "type": "u64"
+          },
+          {
+            "name": "principal_part",
+            "type": "u64"
+          },
+          {
+            "name": "entries",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "PaymentEntry"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PagareReceiptAnnotated",
+      "docs": [
+        "A `Recibo` entry written by `annotate_payment`: the receipt attached to the payment entry",
+        "`payment_entry_count` of the pagaré's chain, as entry `entry_count`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          },
+          {
+            "name": "draw_index",
+            "type": "u16"
+          },
+          {
+            "name": "entry_count",
+            "type": "u32"
+          },
+          {
+            "name": "payment_entry_count",
+            "type": "u32"
+          },
+          {
+            "name": "receipt_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PaymentEntry",
+      "docs": [
+        "One payment entry a `repay` wrote: the pagaré, the entry's kind (`Abono` or `Pagado`), its",
+        "position in that sidecar's chain, and the part of the payment's principal that fell on it."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "draw_index",
+            "type": "u16"
+          },
+          {
+            "name": "kind",
+            "type": "u8"
+          },
+          {
+            "name": "entry_count",
+            "type": "u32"
+          },
+          {
+            "name": "principal_applied",
+            "docs": [
+              "Principal applied to this pagaré, in centavos of MXN."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "accessory_applied",
+            "docs": [
+              "Ordinary and late interest the payment settled, annotated once, on the oldest pagaré",
+              "touched (interest is owed by the line, not by a tranche); zero on the others."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "principal_balance",
+            "docs": [
+              "The pagaré's unpaid principal after this entry; zero when it was covered."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "by_borrower",
+            "docs": [
+              "The suscriptor himself paid."
+            ],
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pool",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "council",
+            "docs": [
+              "The vault of the council multisig: signs every council instruction."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "asset_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "share_mint",
+            "docs": [
+              "The share token mint; its mint authority is the pool PDA."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "docs": [
+              "PDA token account `[VAULT, pool]` for `asset_mint`, owned by the pool PDA."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "dead_shares",
+            "docs": [
+              "PDA share token account `[DEAD, pool]`, owned by the pool PDA; never burned."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "collection",
+            "docs": [
+              "The series' Metaplex Core collection `draw` mints the pagaré assets into."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "outstanding_principal",
+            "docs": [
+              "The cost of the principal drawn and neither repaid, condoned nor written off."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "interest_collected",
+            "docs": [
+              "Ordinary interest repaid on every line; informative."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "written_off",
+            "docs": [
+              "The cost of the principal written off or condoned on every line (decision 51), less what",
+              "recoveries on written-off lines brought back of it: the loss still recognised; informative."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "line_count",
+            "type": "u64"
+          },
+          {
+            "name": "collection_period_seconds",
+            "docs": [
+              "Seconds from the mark (`CreditLine::accelerated_at`) before a line in collection can be",
+              "written off; at least `MIN_COLLECTION_PERIOD_SECONDS`. Set with `set_collection_period`."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "max_line_bps",
+            "docs": [
+              "The line cap, as a share of the NAV in basis points (`1..=BPS`): `approve_line` measures the",
+              "principal (in MXN at the FIX) against the NAV at the approval, and every `draw` the line's",
+              "USDC drawn, the tranche included, against the NAV at the draw. Set at `init_pool` and with",
+              "`set_max_line_bps`."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "asset_controls",
+            "docs": [
+              "`ASSET_CONTROL_*` bits: issuer controls of the asset mint that can stop the vault without",
+              "the program. Recorded at `init_pool`, never refused."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "permissioned",
+            "docs": [
+              "The share mint is `DefaultAccountState = Frozen`: a holder's account must be thawed by the",
+              "mint's freeze authority before it can receive or burn shares. Recorded at `init_pool`."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "creator",
+            "docs": [
+              "Paid for and seeds the pool; no other power."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "council_kind",
+            "docs": [
+              "`COUNCIL_SQUADS` or `COUNCIL_GENERIC`."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "multisig",
+            "docs": [
+              "The Squads multisig whose vault is the council; the zero key under `COUNCIL_GENERIC`."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "council_vault_bump",
+            "docs": [
+              "The bump of the council's vault PDA `[\"multisig\", multisig, \"vault\", 0]`."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "pending_council",
+            "docs": [
+              "The authority `propose_council` named, until it signs `accept_council`; the zero key when",
+              "none."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_council_kind",
+            "type": "u8"
+          },
+          {
+            "name": "max_outstanding_principal",
+            "docs": [
+              "The most principal the pool lends at once, in asset units; checked at every draw."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "acceleration_notice_seconds",
+            "docs": [
+              "Seconds from `propose_acceleration` before `accelerate_line`; at least",
+              "`MIN_ACCELERATION_NOTICE_SECONDS`. A proposal stores its own deadline."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "impaired_principal",
+            "docs": [
+              "The outstanding USDC cost of the lines in collection: the mark and the council's",
+              "acceleration add a line's cost, each recovery subtracts what it recovered, and the",
+              "write-off removes the rest as the loss (decision 40)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "provision_bps",
+            "docs": [
+              "The provision the NAV takes on `impaired_principal`, in basis points: `init_pool` writes",
+              "`BPS` (100%), and only the council moves it (`set_provision_bps`)."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "fx_feeder",
+            "docs": [
+              "The key that may publish the FIX within the band of `fx::within_band` from the one in force;",
+              "the zero key when none (the council publishes). Set and rotated by the council."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "fix_rate",
+            "docs": [
+              "The FIX in force: MXN per USD times `fx::FIX_SCALE`; zero before the first publication."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "fix_date",
+            "docs": [
+              "The date Banxico determined `fix_rate`, `yyyymmdd`; never moves back."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "fix_posted_at",
+            "docs": [
+              "When `fix_rate` was published, by the feeder or the council; the feeder publishes at most",
+              "once per Mexico City day of it."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "fx_realized",
+            "docs": [
+              "The FX gain (positive) or loss realized by repayments, in USDC base units; informative."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "min_fix_rate",
+            "docs": [
+              "The lowest and highest FIX `post_fix` accepts from anyone, feeder or council; zero and zero",
+              "for no bounds. Set at `init_pool` and with `set_fix_bounds`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_fix_rate",
+            "type": "u64"
+          },
+          {
+            "name": "recoverable",
+            "docs": [
+              "The cost of the principal written off and still owed: `write_off` adds a line's loss, each",
+              "recovery subtracts what it recovered and a quita on a written-off line what it condoned.",
+              "Deposits pay for it at par (`entry_nav`, decision 51)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "cotejo_keys",
+            "docs": [
+              "The cotejo services' keys (decision 56): while any is non-zero, every `draw` is co-signed by",
+              "one of them. The zero key is an empty slot. Set, as a whole, only by `set_cotejo_keys`."
+            ],
+            "type": {
+              "array": [
+                "pubkey",
+                3
+              ]
+            }
+          },
+          {
+            "name": "reserved",
+            "docs": [
+              "Zero; for fields added after mainnet."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                48
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolInitialized",
+      "docs": [
+        "Every parameter `init_pool` recorded. `asset_controls` are the `ASSET_CONTROL_*` bits;",
+        "`permissioned`: the share mint is frozen by default."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "council",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "multisig",
+            "type": "pubkey"
+          },
+          {
+            "name": "asset_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "share_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "collection",
+            "type": "pubkey"
+          },
+          {
+            "name": "collection_period_seconds",
+            "type": "u32"
+          },
+          {
+            "name": "max_line_bps",
+            "type": "u16"
+          },
+          {
+            "name": "max_outstanding_principal",
+            "type": "u64"
+          },
+          {
+            "name": "acceleration_notice_seconds",
+            "type": "u32"
+          },
+          {
+            "name": "asset_controls",
+            "type": "u8"
+          },
+          {
+            "name": "permissioned",
+            "type": "bool"
+          },
+          {
+            "name": "min_fix_rate",
+            "type": "u64"
+          },
+          {
+            "name": "max_fix_rate",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolPaused",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "by",
+            "docs": [
+              "The council (decision 39: nobody pauses alone)."
+            ],
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolResumed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProvisionSet",
+      "docs": [
+        "The council moved the provision rate the NAV takes on the lines in collection."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "provision_bps",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Redeemed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "holder",
+            "type": "pubkey"
+          },
+          {
+            "name": "shares",
+            "type": "u64"
+          },
+          {
+            "name": "assets",
+            "type": "u64"
+          },
+          {
+            "name": "nav_after",
+            "type": "u64"
+          },
+          {
+            "name": "supply_after",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestWithdrawn",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "line_id",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ScheduleParams",
+      "docs": [
+        "Installment terms requested by `request_line`; fixed for the life of the line."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "first_due_at",
+            "docs": [
+              "The first due date (unix seconds), from the signed contract; must be after the opening."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "interval_seconds",
+            "type": "i64"
+          },
+          {
+            "name": "installments",
+            "docs": [
+              "`drawn` is repaid in this many installments of principal (decision 48); ordinary interest",
+              "is taken first from every payment."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_missed",
+            "docs": [
+              "Missed installments after which anyone may move the line to collection."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
