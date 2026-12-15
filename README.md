@@ -109,13 +109,13 @@ The scripts append every devnet run (step, signature, CU, timing) to `runs/devne
 
 ## Build and test
 
-Toolchain: solana-cli 3.1.10 (platform-tools v1.52; the devnet build uses `--arch v3 --tools-version v1.54`), anchor-lang 1.0.2, ephemeral-rollups-sdk 0.18.0 (`anchor`, `vrf`),
+Toolchain: solana-cli 3.1.10 (platform-tools v1.52; the devnet v3 build was made with solana-cli 4.1.2, platform-tools v1.54), anchor-lang 1.0.2, ephemeral-rollups-sdk 0.18.0 (`anchor`, `vrf`),
 session-keys 3.1.1, magicsvm 0.3.0, bun and @solana/kit 8.6 (Codama client).
 
 ```bash
 cargo build-sbf                                # target/deploy/tequila_gacha.so (sBPF v0, what the tests load)
 cargo build-sbf --arch v3 --tools-version v1.54   # what devnet runs
-cargo +1.89.0 test -p tequila_gacha --lib      # draw logic unit tests (10)
+cargo +1.89.0 test -p tequila_gacha --lib      # draw logic unit tests (11)
 cd tests-magicsvm-rs && cargo +stable test     # MagicSVM suite (72): ER lifecycle, VRF callbacks, sessions, packs, actions
 bun install && bun scripts/codama.ts           # regenerate clients/js/src/generated from idl/
 ```
